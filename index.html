@@ -4,109 +4,185 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hamza Tayibi Soudani | Sistemas, redes y cloud</title>
-<meta name="description" content="Técnico superior en administración de sistemas informáticos en red (ASIX), especializado en ciberseguridad y cloud AWS. Barcelona.">
+<meta name="description" content="Técnico superior ASIX (ciberseguridad) y máster de Cloud AWS. Linux, redes, Docker, IoT y AWS. Barcelona. Busco mi primer trabajo en sistemas, redes o cloud.">
+<meta property="og:title" content="Hamza Tayibi Soudani | Sistemas, redes y cloud">
+<meta property="og:description" content="Red mesh IoT contra incendios (espVRna), arquitectura AWS de alta disponibilidad, autoescalado y OpenNebula.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hamzatayibi.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314222B'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23fff'/%3E%3Ccircle cx='44' cy='24' r='6' fill='%23fff'/%3E%3Ccircle cx='32' cy='46' r='8' fill='%23FF6A3D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Hamza Tayibi Soudani","url":"https://hamzatayibi.github.io/","email":"mailto:tayibihamza2@gmail.com","telephone":"+34631440558","jobTitle":"Técnico en administración de sistemas informáticos en red","address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://github.com/hamzatayibi","https://www.linkedin.com/in/htayibi/"]}
+</script>
 <style>
 :root{
-  --bg:#EEF2F4; --surface:#E2E9ED; --ink:#14222B; --muted:#4D5F6B; --line:#C5D1D8;
-  --ember:#D9441F; --link:#0B5C8A;
+  --bg:#EEF2F4; --surface:#E2E9ED; --ink:#14222B; --muted:#475966; --line:#C5D1D8;
+  --ember:#C93A17; --link:#0B5C8A; --onink:#EEF2F4; --dot:#C9D5DB;
   --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0F1A21; --surface:#17262F; --ink:#E8EEF1; --muted:#9FB0BA; --line:#2A3B46; --ember:#FF6A3D; --link:#6CB8E6;}
+  :root:not([data-theme="light"]){
+    --bg:#0F1A21; --surface:#17262F; --ink:#E8EEF1; --muted:#9FB0BA; --line:#2A3B46;
+    --ember:#FF6A3D; --link:#6CB8E6; --onink:#0F1A21; --dot:#1E2F3A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A21; --surface:#17262F; --ink:#E8EEF1; --muted:#9FB0BA; --line:#2A3B46;
+  --ember:#FF6A3D; --link:#6CB8E6; --onink:#0F1A21; --dot:#1E2F3A; color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
 a{color:var(--link)}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--ember);outline-offset:3px;border-radius:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ember);outline-offset:3px;border-radius:3px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px;flex-wrap:wrap}
-header.top strong{font:700 1.05rem var(--head)}
-nav a{margin-left:20px;color:var(--ink);text-decoration:none;font-weight:500}
-nav a:hover{color:var(--ember)}
 h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:56px 0 72px}
-.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800;letter-spacing:-.02em}
-.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34em;margin:22px 0 28px}
+code,pre{font-family:var(--mono);font-size:.88rem}
+
+/* barra */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.bar strong{font:700 1.05rem var(--head)}
+.bar nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.bar nav a{color:var(--muted);text-decoration:none;font-weight:500;padding:6px 12px;border-radius:6px}
+.bar nav a:hover{color:var(--ink)}
+.bar nav a[aria-current="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ember)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:6px 10px;font:500 .9rem var(--body);cursor:pointer;margin-left:8px}
+#theme:hover{border-color:var(--ember)}
+
+/* hero */
+.herobg{background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:22px 22px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:64px 0 72px}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5rem);font-weight:800;letter-spacing:-.025em}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:500;margin-bottom:22px;color:var(--muted)}
+.status i{width:10px;height:10px;border-radius:50%;background:#2E9E5B;box-shadow:0 0 0 4px color-mix(in srgb,#2E9E5B 25%,transparent)}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:33em;margin:22px 0 30px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:500;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
-.btn.main{background:var(--ink);color:var(--bg)}
+.btn{display:inline-block;padding:12px 20px;border-radius:6px;font:500 1rem var(--body);text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:none;cursor:pointer}
+.btn.main{background:var(--ink);color:var(--onink)}
 .btn:hover{border-color:var(--ember)}
 .btn.main:hover{background:var(--ember);color:#fff}
-/* diagrama */
 .mesh{width:100%;height:auto}
 .mesh text{font:500 11px var(--body);fill:var(--muted)}
 .mesh .link{stroke:var(--line);stroke-width:2;fill:none}
-.mesh .flow{stroke:var(--ember);stroke-width:2.5;fill:none;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 2.2s .3s ease-out forwards}
+.mesh .flow{stroke:var(--ember);stroke-width:2.5;fill:none;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.4s .3s ease-out forwards}
 .mesh .node{fill:var(--ink)}
 .mesh .gw{fill:var(--ember)}
 .mesh .box{fill:var(--surface);stroke:var(--ink);stroke-width:2}
 @keyframes draw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.mesh .flow{animation:none;stroke-dashoffset:0}}
-section{padding:56px 0;border-top:1px solid var(--line)}
-section>h2{font-size:clamp(1.8rem,3.5vw,2.4rem);margin-bottom:28px}
+@media (prefers-reduced-motion:reduce){.mesh .flow{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+
+/* resumen */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;background:var(--bg)}
+.facts div{padding:18px 20px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0}
+.facts dt{font:700 .95rem var(--head);margin-bottom:6px}
+.facts dd{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+section>h2{font-size:clamp(1.9rem,3.6vw,2.5rem);margin-bottom:12px}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 36px}
 .prose{max-width:62ch}
 .prose p{margin:0 0 1em}
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:48px}
-.feature h3{font-size:1.7rem;margin-bottom:12px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
 .tags li{background:var(--surface);border-radius:4px;padding:3px 10px;font-size:.9rem}
-.steps{margin:0;padding-left:1.1em;color:var(--muted)}
-.steps li{margin-bottom:.5em}
-.steps b{color:var(--ink);font-weight:500}
-.row{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
-.row:first-of-type{border-top:0}
-.row h3{font-size:1.2rem}
-.row p{margin:0 0 .6em;max-width:62ch}
-dl.skills{display:grid;grid-template-columns:200px 1fr;gap:14px 24px;margin:0}
+
+/* casos */
+.case{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;margin-bottom:64px}
+.case h3{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:14px}
+.cs{margin:20px 0 0}
+.cs dt{font:700 1rem var(--head);margin-top:16px}
+.cs dd{margin:4px 0 0;color:var(--muted);max-width:62ch}
+.cs dd ul{margin:4px 0 0;padding-left:1.1em}
+.cs dd li{margin-bottom:4px}
+.pipe{background:var(--surface);border-radius:10px;padding:20px;align-self:start}
+.pipe h4{margin:0 0 14px;font:700 1rem var(--head)}
+.stages{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.stages button{flex:1 1 auto;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:9px 10px;font:500 .95rem var(--body);cursor:pointer}
+.stages button:hover{border-color:var(--ember)}
+.stages button[aria-pressed="true"]{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+.info{min-height:8em;margin:0}
+.info b{font-family:var(--head);font-size:1.15rem;display:block;margin-bottom:4px}
+.pipe .hint{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+.arch{width:100%;height:auto;margin-bottom:16px}
+.arch rect{fill:var(--bg);stroke:var(--line);stroke-width:2;transition:stroke .15s,fill .15s}
+.arch text{font:500 12px var(--body);fill:var(--ink)}
+.arch .sub{fill:var(--muted);font-size:10.5px}
+.arch path{stroke:var(--line);stroke-width:2;fill:none}
+.arch g.on rect{stroke:var(--ember);fill:color-mix(in srgb,var(--ember) 10%,var(--bg))}
+
+.row{display:grid;grid-template-columns:230px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.row h3{font-size:1.25rem}
+.row .meta{display:block;color:var(--muted);font:400 .92rem var(--body);margin-top:6px}
+.row p{margin:0 0 .7em;max-width:64ch}
+pre{background:var(--surface);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:14px 0 0;max-width:64ch}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:500;color:var(--link)}
+details ul{margin:10px 0 0;padding-left:1.2em;color:var(--muted)}
+details li{margin-bottom:4px}
+
+dl.skills{display:grid;grid-template-columns:200px 1fr;gap:16px 24px;margin:0}
 dl.skills dt{font:700 1.05rem var(--head)}
 dl.skills dd{margin:0;color:var(--muted)}
-.edu div{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:16px 0;border-top:1px solid var(--line)}
-.edu div:first-child{border-top:0}
+.edu>div{display:grid;grid-template-columns:260px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+.edu>div:first-child{border-top:0}
 .edu strong{font-family:var(--head)}
-footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
-@media (max-width:800px){
-  .hero,.feature{grid-template-columns:1fr}
-  .row,.edu div,dl.skills{grid-template-columns:1fr;gap:6px}
-  nav a{margin:0 16px 0 0}
+.roles{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:18px 0 0}
+.roles li{border:2px solid var(--line);border-radius:6px;padding:6px 14px;font-weight:500}
+.contact-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:1.15rem}
+.contact-list button{margin-left:10px;padding:4px 12px;font-size:.9rem}
+footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+
+@media (max-width:860px){
+  .hero,.case{grid-template-columns:1fr;gap:32px}
+  .hero{padding:40px 0 48px}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(3){border-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+  .row,.edu>div,dl.skills{grid-template-columns:1fr;gap:6px}
+  .bar nav a{padding:6px 8px}
 }
+@media print{.bar,#theme,.btns,.pipe .hint{display:none}body{background:#fff;color:#000}section{padding:24px 0}}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-<header class="top">
-  <strong>Hamza Tayibi</strong>
-  <nav aria-label="Principal">
-    <a href="#proyectos">Proyectos</a>
-    <a href="#skills">Skills</a>
-    <a href="#formacion">Formación</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+<header class="bar">
+  <div class="wrap">
+    <strong>Hamza Tayibi</strong>
+    <nav aria-label="Principal">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#skills">Skills</a>
+      <a href="#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+      <button id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+    </nav>
+  </div>
 </header>
 
-<main>
+<div class="herobg">
+<div class="wrap">
 <div class="hero">
   <div>
+    <div class="status"><i></i>Disponible para trabajar · Barcelona</div>
     <h1>Hamza Tayibi Soudani</h1>
-    <p class="lead">Técnico superior en administración de sistemas informáticos en red (ASIX), con especialización en ciberseguridad. Trabajo con Linux, redes, Docker, IoT y cloud en AWS. Barcelona.</p>
+    <p class="lead">Técnico superior en administración de sistemas informáticos en red (ASIX, ciberseguridad) y máster de Cloud en AWS. Me gusta montar sistemas que funcionen de punta a punta y dejarlos documentados: desde el sensor hasta el dashboard, desde la VPC hasta el balanceador.</p>
     <div class="btns">
       <a class="btn main" href="#contacto">Contactar</a>
-      <a class="btn" href="cv-hamza-tayibi.pdf">Descargar CV</a>
+      <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1p_DKXmQgMN2cE0asgz1iiOsylOJWeyKc">Descargar CV</a>
+      <a class="btn" href="https://www.linkedin.com/in/htayibi/">LinkedIn</a>
       <a class="btn" href="https://github.com/hamzatayibi">GitHub</a>
     </div>
   </div>
 
   <svg class="mesh" viewBox="0 0 520 320" role="img" aria-label="Esquema de espVRna: cinco nodos mesh envían datos a un gateway Raspberry Pi, que los lleva a un servidor Debian con MQTT, InfluxDB y un dashboard web.">
-    <!-- enlaces mesh entre nodos -->
-    <path class="link" d="M50 50 L40 120 L70 190 L45 260 M50 50 L70 190 M40 120 L45 260"/>
-    <!-- nodos hacia gateway -->
-    <path class="link" d="M50 50 L200 150 M40 120 L200 150 M70 190 L200 150 M45 260 L200 150"/>
-    <!-- flujo -->
+    <path class="link" d="M50 50 L40 120 L70 190 L45 260 M50 50 L70 190 M40 120 L45 260 M95 225 L70 190 M95 225 L45 260"/>
+    <path class="link" d="M50 50 L200 150 M40 120 L200 150 M70 190 L200 150 M95 225 L200 150"/>
     <path class="flow" d="M50 50 L200 150 L350 150 L470 150"/>
     <circle class="node" cx="50" cy="50" r="9"/>
     <circle class="node" cx="40" cy="120" r="9"/>
@@ -119,67 +195,150 @@ footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
     <text x="20" y="300">5 nodos LoRa mesh</text>
     <text x="160" y="190">Raspberry Pi</text>
     <text x="165" y="205">gateway</text>
-    <text x="307" y="195">Debian + MQTT</text>
-    <text x="318" y="210">+ InfluxDB</text>
+    <text x="305" y="195">Debian · MQTT</text>
+    <text x="318" y="210">InfluxDB</text>
     <text x="448" y="195">Dashboard</text>
   </svg>
 </div>
 
-<section aria-labelledby="sobre">
-  <h2 id="sobre">Sobre mí</h2>
-  <div class="prose">
-    <p>Acabo de terminar el grado superior de ASIX (ciberseguridad) en el ITB de Barcelona y ahora estoy cursando un máster de Cloud (AWS). Busco mi primer trabajo en sistemas, redes o cloud.</p>
-    <p>Lo que más me gusta es montar cosas que funcionen de verdad, de extremo a extremo: desde el sensor hasta el dashboard, o desde la VPC hasta el balanceador. Trabajo a diario con varias máquinas a la vez (cliente Ubuntu, servidor Debian, Raspberry Pi) y con el entorno de virtualización IsardVDI del instituto.</p>
-  </div>
-</section>
+<dl class="facts" aria-label="Resumen">
+  <div><dt>Perfil</dt><dd>Sistemas, redes y cloud. Primer empleo, con proyectos reales detrás.</dd></div>
+  <div><dt>Lo más completo</dt><dd><a href="#espvrna">espVRna</a>: red IoT desplegada en Collserola, de los nodos al dashboard.</dd></div>
+  <div><dt>Cloud</dt><dd>AWS: VPC, ALB, Auto Scaling, CloudWatch. Y OpenNebula como nube privada.</dd></div>
+  <div><dt>Formación</dt><dd>ASIX (ciberseguridad) con 8,5 y máster de Cloud (AWS) en curso.</dd></div>
+</dl>
+<div style="height:48px"></div>
+</div>
+</div>
 
-<section id="proyectos" aria-labelledby="h-proy">
+<main class="wrap">
+
+<section id="proyectos" aria-labelledby="h-proy" style="border-top:0">
   <h2 id="h-proy">Proyectos</h2>
+  <p class="intro">Cada proyecto explica el contexto, las decisiones que tomé y cómo comprobé que funcionaba.</p>
 
-  <article class="feature">
+  <article class="case" id="espvrna">
     <div>
-      <h3>espVRna: red mesh contra incendios forestales</h3>
-      <p>Red IoT para detectar riesgo de incendio en el Parc de Collserola, desarrollada como proyecto de ASIX. Los nodos forman una red mesh sin depender de cobertura móvil y mandan sus lecturas a un servidor propio.</p>
+      <h3>espVRna: red mesh para prevenir incendios forestales</h3>
+      <p>Red IoT desplegada en el Parc de Collserola, desarrollada como proyecto de ASIX. Los nodos forman una red mesh que no depende de cobertura móvil y envían sus lecturas a un servidor propio, donde se almacenan y se ven en un dashboard web.</p>
+      <dl class="cs">
+        <dt>Mi parte</dt>
+        <dd>Montaje de la red de cinco nodos, el gateway con Raspberry Pi y todo el backend en un servidor Debian dentro de IsardVDI: MQTT, InfluxDB, nginx y el dashboard.</dd>
+        <dt>Operación</dt>
+        <dd>
+          <ul>
+            <li>Migración completa del backend a un nuevo dominio bastión.</li>
+            <li>Certificados SSL regenerados con acme.sh.</li>
+            <li>Enrutado de nginx corregido tras la migración.</li>
+          </ul>
+        </dd>
+      </dl>
       <ul class="tags">
-        <li>MeshCore</li><li>RAK4631</li><li>Heltec</li><li>Raspberry Pi</li><li>MQTT</li><li>InfluxDB</li><li>nginx</li><li>Debian</li><li>IsardVDI</li><li>SSL (acme.sh)</li>
+        <li>MeshCore</li><li>RAK4631</li><li>Heltec</li><li>Raspberry Pi</li><li>MQTT</li><li>InfluxDB</li><li>nginx</li><li>Debian</li><li>IsardVDI</li><li>acme.sh</li>
       </ul>
     </div>
-    <ol class="steps">
-      <li><b>Nodos:</b> cinco nodos RAK4631 / Heltec con firmware MeshCore.</li>
-      <li><b>Gateway:</b> una Raspberry Pi une la red mesh con la red IP.</li>
-      <li><b>Backend:</b> MQTT, InfluxDB y un dashboard web en un servidor Debian dentro de IsardVDI.</li>
-      <li><b>Operación:</b> migración completa del backend a un nuevo dominio bastión, certificados SSL regenerados con acme.sh y rutas de nginx corregidas.</li>
-    </ol>
+    <div class="pipe" data-explorer="esp">
+      <h4>Cómo viaja un dato</h4>
+      <div class="stages" role="group" aria-label="Etapas del sistema"></div>
+      <p class="info" aria-live="polite"></p>
+      <p class="hint">Pulsa cada etapa para ver qué hace.</p>
+    </div>
+  </article>
+
+  <article class="case" id="aws-retail">
+    <div>
+      <h3>Red AWS de alta disponibilidad para un cliente de retail</h3>
+      <p>Proyecto de grupo (3 personas) en la consola de AWS: red en tres capas para un cliente simulado, con memoria técnica y presentación en una reunión con el cliente. Mi parte fue la capa de aplicación.</p>
+      <dl class="cs">
+        <dt>Requisitos del cliente</dt>
+        <dd>
+          <ul>
+            <li>Disponibilidad del 99 %.</li>
+            <li>Web con HTTPS.</li>
+            <li>Parte privada inaccesible desde fuera, con acceso seguro para administración.</li>
+            <li>Ventana de mantenimiento los domingos de 04:00 a 05:00, sin impacto en el servicio.</li>
+          </ul>
+        </dd>
+        <dt>Cómo lo planteamos</dt>
+        <dd>Separar web, aplicación y datos en capas, con alta disponibilidad para poder hacer mantenimiento sin cortar el servicio y sin exponer lo privado a Internet.</dd>
+      </dl>
+      <ul class="tags"><li>VPC</li><li>Alta disponibilidad</li><li>Tres capas</li><li>HTTPS</li><li>us-east-1</li></ul>
+    </div>
+    <div class="pipe" data-explorer="aws">
+      <h4>Arquitectura por capas</h4>
+      <svg class="arch" viewBox="0 0 400 210" role="img" aria-label="Tres capas: web, aplicación y datos, con acceso seguro de administración">
+        <path d="M200 40 V56 M200 100 V116 M200 160 V176"/>
+        <g data-s="0"><rect x="90" y="8" width="220" height="32" rx="6"/><text x="200" y="29" text-anchor="middle">Internet y clientes</text></g>
+        <g data-s="1"><rect x="90" y="56" width="220" height="44" rx="6"/><text x="200" y="76" text-anchor="middle">Capa web</text><text class="sub" x="200" y="91" text-anchor="middle">pública · HTTPS</text></g>
+        <g data-s="2"><rect x="90" y="116" width="220" height="44" rx="6"/><text x="200" y="136" text-anchor="middle">Capa de aplicación</text><text class="sub" x="200" y="151" text-anchor="middle">privada</text></g>
+        <g data-s="3"><rect x="90" y="176" width="220" height="32" rx="6"/><text x="200" y="197" text-anchor="middle">Capa de datos</text></g>
+      </svg>
+      <div class="stages" role="group" aria-label="Capas"></div>
+      <p class="info" aria-live="polite"></p>
+      <p class="hint">Pulsa una capa para ver qué se pidió y qué hace.</p>
+    </div>
   </article>
 
   <div>
-    <div class="row">
-      <h3>Prácticas de cloud en AWS</h3>
+    <div class="row" id="autoescalado">
+      <div><h3>Autoescalado de una web Nginx en AWS</h3><span class="meta">Práctica individual · AWS</span></div>
       <div>
-        <p>Laboratorios y prácticas del máster: redes, cómputo, almacenamiento y monitorización.</p>
-        <ul class="tags">
-          <li>VPC y subredes</li><li>Security Groups</li><li>VPC Endpoints</li><li>EC2 + user-data (nginx)</li><li>Auto Scaling + ALB</li><li>CloudWatch</li><li>S3</li><li>EBS (RAID 0, snapshots)</li><li>AWS CLI y boto3</li>
-        </ul>
+        <dl class="cs" style="margin-top:0">
+          <dt style="margin-top:0">Contexto</dt>
+          <dd>Servir una web Nginx que escale sola según la carga.</dd>
+          <dt>Decisiones</dt>
+          <dd>Plantilla de lanzamiento con Nginx, grupo de Auto Scaling detrás de un Application Load Balancer, política Target Tracking al 70 % de CPU y alarma de CloudWatch al 85 %.</dd>
+          <dt>Cómo lo comprobé</dt>
+          <dd>Con un script <code>Check.sh</code> lanzado desde CloudShell que revisa el estado del conjunto.</dd>
+        </dl>
+        <ul class="tags"><li>Auto Scaling</li><li>ALB</li><li>CloudWatch</li><li>Bash</li></ul>
       </div>
     </div>
-    <div class="row">
-      <h3>Autoescalado de una web Nginx</h3>
+
+    <div class="row" id="opennebula">
+      <div><h3>Nube privada con OpenNebula</h3><span class="meta">Prácticas individuales · OpenNebula 7.4</span></div>
       <div>
-        <p>Grupo de Auto Scaling con Application Load Balancer, política Target Tracking al 70 % de CPU y alarma de CloudWatch al 85 %. Incluye un script <code>Check.sh</code> lanzado desde CloudShell para comprobar el estado.</p>
-        <ul class="tags"><li>ASG</li><li>ALB</li><li>CloudWatch</li><li>Bash</li></ul>
+        <dl class="cs" style="margin-top:0">
+          <dt style="margin-top:0">Instalación</dt>
+          <dd>miniONE en una sola máquina y OneDeploy con Ansible (un frontend y dos nodos hipervisor).</dd>
+          <dt>Servicio elástico con OneFlow</dt>
+          <dd>Plantilla de VM con Alpine Linux y servicio web entre 1 y 4 instancias: sube una instancia si la CPU pasa del 70 % y baja una si cae del 30 %.</dd>
+          <dt>Cómo lo comprobé</dt>
+          <dd>Con <code>oneflow show</code> y <code>onevm list</code>: el servicio redujo solo de 2 a 1 VM.</dd>
+        </dl>
+<pre><code>oneflow-template instantiate 6
+oneflow show 40
+onevm list</code></pre>
+        <ul class="tags"><li>OpenNebula</li><li>OneFlow</li><li>Ansible</li><li>miniONE</li><li>Alpine Linux</li></ul>
       </div>
     </div>
-    <div class="row">
-      <h3>Nube privada con OpenNebula</h3>
+
+    <div class="row" id="labs">
+      <div><h3>Laboratorios de AWS</h3><span class="meta">AWS Skill Builder y AWS Academy</span></div>
       <div>
-        <p>Instalación de OpenNebula con miniONE y OneDeploy (Ansible), y práctica de autoescalado y monitorización por CLI con plantillas de VM y servicios OneFlow.</p>
-        <ul class="tags"><li>OpenNebula</li><li>OneFlow</li><li>Ansible</li><li>miniONE</li></ul>
+        <p>Laboratorios prácticos de redes, almacenamiento, cómputo y monitorización, hechos como parte del máster.</p>
+        <details>
+          <summary>Ver los laboratorios</summary>
+          <ul>
+            <li>Introduction to Amazon VPC: creación de una VPC con el asistente</li>
+            <li>Securing VPC Resources by Using Security Groups: proxy, aplicación y bastión</li>
+            <li>VPC Endpoints (AWS SimuLearn)</li>
+            <li>Introduction to Amazon S3: bucket, política de acceso y versionado</li>
+            <li>Benchmarking Amazon EBS Volumes</li>
+            <li>Managing EBS Volumes: capacidad, rendimiento (RAID 0) y snapshots</li>
+            <li>Introduction to Amazon EC2 Auto Scaling</li>
+            <li>Scale and Load Balance Your Architecture</li>
+            <li>Rightsize EC2 Instances con métricas de CloudWatch</li>
+            <li>AWS CLI: EC2, S3, EBS, VPC y Security Groups, y un script con boto3</li>
+          </ul>
+        </details>
       </div>
     </div>
-    <div class="row">
-      <h3>SmartWaste</h3>
+
+    <div class="row" id="smartwaste">
+      <div><h3>SmartWaste</h3><span class="meta">Proyecto de grupo · 2024</span></div>
       <div>
-        <p>Proyecto de grupo (2024) de clasificación de residuos con visión por computador. Creamos nuestro propio dataset con más de 1000 fotos hechas con el móvil, con cada objeto desde distintos ángulos, y entrenamos el modelo en Google Colab.</p>
+        <p>Clasificación de residuos con visión por computador. Creamos nuestro propio dataset con más de 1000 fotos hechas con el móvil, con cada objeto desde distintos ángulos, y entrenamos el modelo en Google Colab.</p>
         <ul class="tags"><li>Python</li><li>Google Colab</li><li>Dataset propio</li></ul>
       </div>
     </div>
@@ -188,13 +347,14 @@ footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
 
 <section id="skills" aria-labelledby="h-skills">
   <h2 id="h-skills">Skills</h2>
+  <p class="intro">Cada skill enlaza al proyecto donde la he usado.</p>
   <dl class="skills">
-    <dt>Sistemas</dt><dd>Linux (Ubuntu, Debian), administración de servidores, nginx, Docker, Bash</dd>
-    <dt>Redes</dt><dd>Redes IP, VPC y subredes, Security Groups, VPN y acceso por bastión, SSL/TLS</dd>
-    <dt>Cloud</dt><dd>AWS (EC2, VPC, S3, EBS, ALB, Auto Scaling, CloudWatch, CLI), OpenNebula, IsardVDI</dd>
-    <dt>IoT</dt><dd>LoRa mesh, Raspberry Pi, MQTT, InfluxDB, dashboards web</dd>
-    <dt>Automatización</dt><dd>Ansible, scripts en Bash, boto3 (Python)</dd>
-    <dt>Idiomas</dt><dd>Español, catalán, árabe, inglés</dd>
+    <dt>Sistemas</dt><dd>Linux (Ubuntu y Debian), nginx, Docker, Bash. Trabajo a la vez con cliente Ubuntu, servidor Debian y Raspberry Pi. <a href="#espvrna">espVRna</a></dd>
+    <dt>Redes</dt><dd>Redes IP, VPC y subredes, Security Groups, acceso por bastión, certificados SSL/TLS. <a href="#aws-retail">Red AWS</a>, <a href="#espvrna">espVRna</a></dd>
+    <dt>Cloud</dt><dd>AWS (EC2, VPC, S3, EBS, ALB, Auto Scaling, CloudWatch, CLI), OpenNebula, IsardVDI. <a href="#autoescalado">Autoescalado</a>, <a href="#labs">Laboratorios</a>, <a href="#opennebula">OpenNebula</a></dd>
+    <dt>IoT</dt><dd>Redes mesh LoRa, Raspberry Pi, MQTT, InfluxDB, dashboards web. <a href="#espvrna">espVRna</a></dd>
+    <dt>Automatización</dt><dd>Ansible, scripts en Bash, boto3 (Python). <a href="#opennebula">OpenNebula</a>, <a href="#autoescalado">Autoescalado</a></dd>
+    <dt>Idiomas</dt><dd>Español, catalán e inglés.</dd>
   </dl>
 </section>
 
@@ -202,25 +362,90 @@ footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   <h2 id="h-form">Formación</h2>
   <div class="edu">
     <div><strong>Máster de Cloud (AWS)</strong><span>ITB, Barcelona. En curso.</span></div>
-    <div><strong>CFGS ASIX, especialización en ciberseguridad (ASIXc)</strong><span>ITB, Barcelona. Finalizado en 2026, nota media 8,5.</span></div>
+    <div><strong>CFGS ASIX, especialización en ciberseguridad</strong><span>ITB, Barcelona. Finalizado en 2026, nota media 8,5.</span></div>
     <div><strong>CFGM Sistemas microinformáticos y redes</strong><span>ITB, Barcelona. 2022-2024, nota media 8,7.</span></div>
   </div>
 </section>
 
 <section id="contacto" aria-labelledby="h-cont">
   <h2 id="h-cont">Contacto</h2>
-  <div class="prose">
-    <p>Estoy buscando trabajo en sistemas, redes o cloud en Barcelona o en remoto. Escríbeme y te respondo.</p>
-    <p>
-      <a href="mailto:TU_EMAIL@ejemplo.com">TU_EMAIL@ejemplo.com</a><br>
-      <a href="https://www.linkedin.com/in/TU-PERFIL/">LinkedIn</a><br>
-      <a href="https://github.com/hamzatayibi">GitHub</a>
-    </p>
-  </div>
+  <div class="prose"><p>Busco mi primer trabajo en Barcelona o en remoto. Me encajan puestos como:</p></div>
+  <ul class="roles"><li>Administrador de sistemas junior</li><li>Cloud / AWS junior</li><li>Soporte de infraestructuras</li></ul>
+  <ul class="contact-list" style="margin-top:28px">
+    <li><a href="mailto:tayibihamza2@gmail.com">tayibihamza2@gmail.com</a><button class="btn" id="copy" type="button">Copiar</button></li>
+    <li><a href="tel:+34631440558">631 44 05 58</a></li>
+    <li><a href="https://www.linkedin.com/in/htayibi/">linkedin.com/in/htayibi</a></li>
+    <li><a href="https://github.com/hamzatayibi">github.com/hamzatayibi</a></li>
+    <li><a href="https://drive.google.com/file/d/1p_DKXmQgMN2cE0asgz1iiOsylOJWeyKc/view?usp=sharing">Ver CV en PDF</a></li>
+  </ul>
 </section>
 </main>
 
-<footer>Hamza Tayibi Soudani · Barcelona</footer>
-</div>
+<footer><div class="wrap">Hamza Tayibi Soudani · Barcelona · Actualizado en noviembre de 2026</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  try{var t=localStorage.getItem('theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
+  document.getElementById('theme').addEventListener('click',function(){
+    var next=getComputedStyle(root).colorScheme==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+
+  var data={
+    esp:[
+      ['Nodos','Cinco nodos RAK4631 y Heltec con firmware MeshCore. Forman una red mesh en el Parc de Collserola: cada nodo reenvía los mensajes de los demás, sin depender de cobertura móvil.'],
+      ['Gateway','Una Raspberry Pi hace de puente entre la red mesh y la red IP, y publica los datos que recibe de los nodos.'],
+      ['MQTT','Los datos llegan por MQTT a un servidor Debian que corre dentro de IsardVDI.'],
+      ['InfluxDB','Las lecturas se guardan en InfluxDB, una base de datos pensada para series temporales.'],
+      ['Dashboard','Una web servida con nginx y protegida con SSL (acme.sh) muestra el estado de los nodos y de los sensores.']
+    ],
+    aws:[
+      ['Internet','Los clientes entran solo por la web, y siempre por HTTPS. Es lo único expuesto del sistema.'],
+      ['Web','Capa pública. Requisito del cliente: la web debe usar HTTPS y estar protegida.'],
+      ['Aplicación','Capa privada, mi parte del proyecto. Nadie de fuera accede a ella; solo se administra por el acceso seguro acordado.'],
+      ['Datos','Capa privada con los datos del cliente. Se diseñó con alta disponibilidad para poder hacer mantenimiento sin impacto en el servicio.']
+    ]
+  };
+  document.querySelectorAll('[data-explorer]').forEach(function(box){
+    var items=data[box.dataset.explorer], stages=box.querySelector('.stages'), info=box.querySelector('.info');
+    var gs=box.querySelectorAll('.arch g'), bs=[];
+    function show(i){
+      info.innerHTML='<b></b><span></span>';
+      info.firstChild.textContent=items[i][0];
+      info.lastChild.textContent=items[i][1];
+      bs.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false');});
+      gs.forEach(function(g){g.classList.toggle('on',+g.dataset.s===i);});
+    }
+    items.forEach(function(it,i){
+      var b=document.createElement('button');b.type='button';b.textContent=it[0];
+      b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){show(i);});
+      stages.appendChild(b);bs.push(b);
+    });
+    gs.forEach(function(g){g.style.cursor='pointer';g.addEventListener('click',function(){show(+g.dataset.s);});});
+    show(0);
+  });
+
+  var links=document.querySelectorAll('.bar nav a');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){a.removeAttribute('aria-current');
+            if(a.getAttribute('href')==='#'+e.target.id) a.setAttribute('aria-current','true');});
+        }
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){io.observe(s);});
+  }
+
+  var c=document.getElementById('copy');
+  c.addEventListener('click',function(){
+    var done=function(){c.textContent='Copiado';setTimeout(function(){c.textContent='Copiar';},1800);};
+    if(navigator.clipboard){navigator.clipboard.writeText('tayibihamza2@gmail.com').then(done,function(){});}
+  });
+})();
+</script>
 </body>
 </html>
