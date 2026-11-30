@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamza Tayibi Soudani | Sistemas, redes y cloud</title>
+<meta name="description" content="Técnico superior en administración de sistemas informáticos en red (ASIX), especializado en ciberseguridad y cloud AWS. Barcelona.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F4; --surface:#E2E9ED; --ink:#14222B; --muted:#4D5F6B; --line:#C5D1D8;
+  --ember:#D9441F; --link:#0B5C8A;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0F1A21; --surface:#17262F; --ink:#E8EEF1; --muted:#9FB0BA; --line:#2A3B46; --ember:#FF6A3D; --link:#6CB8E6;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--link)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--ember);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px;flex-wrap:wrap}
+header.top strong{font:700 1.05rem var(--head)}
+nav a{margin-left:20px;color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--ember)}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:56px 0 72px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800;letter-spacing:-.02em}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34em;margin:22px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:500;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--ember)}
+.btn.main:hover{background:var(--ember);color:#fff}
+/* diagrama */
+.mesh{width:100%;height:auto}
+.mesh text{font:500 11px var(--body);fill:var(--muted)}
+.mesh .link{stroke:var(--line);stroke-width:2;fill:none}
+.mesh .flow{stroke:var(--ember);stroke-width:2.5;fill:none;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 2.2s .3s ease-out forwards}
+.mesh .node{fill:var(--ink)}
+.mesh .gw{fill:var(--ember)}
+.mesh .box{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.mesh .flow{animation:none;stroke-dashoffset:0}}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section>h2{font-size:clamp(1.8rem,3.5vw,2.4rem);margin-bottom:28px}
+.prose{max-width:62ch}
+.prose p{margin:0 0 1em}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:48px}
+.feature h3{font-size:1.7rem;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.tags li{background:var(--surface);border-radius:4px;padding:3px 10px;font-size:.9rem}
+.steps{margin:0;padding-left:1.1em;color:var(--muted)}
+.steps li{margin-bottom:.5em}
+.steps b{color:var(--ink);font-weight:500}
+.row{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row h3{font-size:1.2rem}
+.row p{margin:0 0 .6em;max-width:62ch}
+dl.skills{display:grid;grid-template-columns:200px 1fr;gap:14px 24px;margin:0}
+dl.skills dt{font:700 1.05rem var(--head)}
+dl.skills dd{margin:0;color:var(--muted)}
+.edu div{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:16px 0;border-top:1px solid var(--line)}
+.edu div:first-child{border-top:0}
+.edu strong{font-family:var(--head)}
+footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+@media (max-width:800px){
+  .hero,.feature{grid-template-columns:1fr}
+  .row,.edu div,dl.skills{grid-template-columns:1fr;gap:6px}
+  nav a{margin:0 16px 0 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <strong>Hamza Tayibi</strong>
+  <nav aria-label="Principal">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#skills">Skills</a>
+    <a href="#formacion">Formación</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <h1>Hamza Tayibi Soudani</h1>
+    <p class="lead">Técnico superior en administración de sistemas informáticos en red (ASIX), con especialización en ciberseguridad. Trabajo con Linux, redes, Docker, IoT y cloud en AWS. Barcelona.</p>
+    <div class="btns">
+      <a class="btn main" href="#contacto">Contactar</a>
+      <a class="btn" href="cv-hamza-tayibi.pdf">Descargar CV</a>
+      <a class="btn" href="https://github.com/hamzatayibi">GitHub</a>
+    </div>
+  </div>
+
+  <svg class="mesh" viewBox="0 0 520 320" role="img" aria-label="Esquema de espVRna: cinco nodos mesh envían datos a un gateway Raspberry Pi, que los lleva a un servidor Debian con MQTT, InfluxDB y un dashboard web.">
+    <!-- enlaces mesh entre nodos -->
+    <path class="link" d="M50 50 L40 120 L70 190 L45 260 M50 50 L70 190 M40 120 L45 260"/>
+    <!-- nodos hacia gateway -->
+    <path class="link" d="M50 50 L200 150 M40 120 L200 150 M70 190 L200 150 M45 260 L200 150"/>
+    <!-- flujo -->
+    <path class="flow" d="M50 50 L200 150 L350 150 L470 150"/>
+    <circle class="node" cx="50" cy="50" r="9"/>
+    <circle class="node" cx="40" cy="120" r="9"/>
+    <circle class="node" cx="70" cy="190" r="9"/>
+    <circle class="node" cx="45" cy="260" r="9"/>
+    <circle class="node" cx="95" cy="225" r="9"/>
+    <circle class="gw" cx="200" cy="150" r="14"/>
+    <rect class="box" x="320" y="125" width="60" height="50" rx="6"/>
+    <rect class="box" x="440" y="125" width="60" height="50" rx="6"/>
+    <text x="20" y="300">5 nodos LoRa mesh</text>
+    <text x="160" y="190">Raspberry Pi</text>
+    <text x="165" y="205">gateway</text>
+    <text x="307" y="195">Debian + MQTT</text>
+    <text x="318" y="210">+ InfluxDB</text>
+    <text x="448" y="195">Dashboard</text>
+  </svg>
+</div>
+
+<section aria-labelledby="sobre">
+  <h2 id="sobre">Sobre mí</h2>
+  <div class="prose">
+    <p>Acabo de terminar el grado superior de ASIX (ciberseguridad) en el ITB de Barcelona y ahora estoy cursando un máster de Cloud (AWS). Busco mi primer trabajo en sistemas, redes o cloud.</p>
+    <p>Lo que más me gusta es montar cosas que funcionen de verdad, de extremo a extremo: desde el sensor hasta el dashboard, o desde la VPC hasta el balanceador. Trabajo a diario con varias máquinas a la vez (cliente Ubuntu, servidor Debian, Raspberry Pi) y con el entorno de virtualización IsardVDI del instituto.</p>
+  </div>
+</section>
+
+<section id="proyectos" aria-labelledby="h-proy">
+  <h2 id="h-proy">Proyectos</h2>
+
+  <article class="feature">
+    <div>
+      <h3>espVRna: red mesh contra incendios forestales</h3>
+      <p>Red IoT para detectar riesgo de incendio en el Parc de Collserola, desarrollada como proyecto de ASIX. Los nodos forman una red mesh sin depender de cobertura móvil y mandan sus lecturas a un servidor propio.</p>
+      <ul class="tags">
+        <li>MeshCore</li><li>RAK4631</li><li>Heltec</li><li>Raspberry Pi</li><li>MQTT</li><li>InfluxDB</li><li>nginx</li><li>Debian</li><li>IsardVDI</li><li>SSL (acme.sh)</li>
+      </ul>
+    </div>
+    <ol class="steps">
+      <li><b>Nodos:</b> cinco nodos RAK4631 / Heltec con firmware MeshCore.</li>
+      <li><b>Gateway:</b> una Raspberry Pi une la red mesh con la red IP.</li>
+      <li><b>Backend:</b> MQTT, InfluxDB y un dashboard web en un servidor Debian dentro de IsardVDI.</li>
+      <li><b>Operación:</b> migración completa del backend a un nuevo dominio bastión, certificados SSL regenerados con acme.sh y rutas de nginx corregidas.</li>
+    </ol>
+  </article>
+
+  <div>
+    <div class="row">
+      <h3>Prácticas de cloud en AWS</h3>
+      <div>
+        <p>Laboratorios y prácticas del máster: redes, cómputo, almacenamiento y monitorización.</p>
+        <ul class="tags">
+          <li>VPC y subredes</li><li>Security Groups</li><li>VPC Endpoints</li><li>EC2 + user-data (nginx)</li><li>Auto Scaling + ALB</li><li>CloudWatch</li><li>S3</li><li>EBS (RAID 0, snapshots)</li><li>AWS CLI y boto3</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <h3>Autoescalado de una web Nginx</h3>
+      <div>
+        <p>Grupo de Auto Scaling con Application Load Balancer, política Target Tracking al 70 % de CPU y alarma de CloudWatch al 85 %. Incluye un script <code>Check.sh</code> lanzado desde CloudShell para comprobar el estado.</p>
+        <ul class="tags"><li>ASG</li><li>ALB</li><li>CloudWatch</li><li>Bash</li></ul>
+      </div>
+    </div>
+    <div class="row">
+      <h3>Nube privada con OpenNebula</h3>
+      <div>
+        <p>Instalación de OpenNebula con miniONE y OneDeploy (Ansible), y práctica de autoescalado y monitorización por CLI con plantillas de VM y servicios OneFlow.</p>
+        <ul class="tags"><li>OpenNebula</li><li>OneFlow</li><li>Ansible</li><li>miniONE</li></ul>
+      </div>
+    </div>
+    <div class="row">
+      <h3>SmartWaste</h3>
+      <div>
+        <p>Proyecto de grupo (2024) de clasificación de residuos con visión por computador. Creamos nuestro propio dataset con más de 1000 fotos hechas con el móvil, con cada objeto desde distintos ángulos, y entrenamos el modelo en Google Colab.</p>
+        <ul class="tags"><li>Python</li><li>Google Colab</li><li>Dataset propio</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" aria-labelledby="h-skills">
+  <h2 id="h-skills">Skills</h2>
+  <dl class="skills">
+    <dt>Sistemas</dt><dd>Linux (Ubuntu, Debian), administración de servidores, nginx, Docker, Bash</dd>
+    <dt>Redes</dt><dd>Redes IP, VPC y subredes, Security Groups, VPN y acceso por bastión, SSL/TLS</dd>
+    <dt>Cloud</dt><dd>AWS (EC2, VPC, S3, EBS, ALB, Auto Scaling, CloudWatch, CLI), OpenNebula, IsardVDI</dd>
+    <dt>IoT</dt><dd>LoRa mesh, Raspberry Pi, MQTT, InfluxDB, dashboards web</dd>
+    <dt>Automatización</dt><dd>Ansible, scripts en Bash, boto3 (Python)</dd>
+    <dt>Idiomas</dt><dd>Español, catalán, árabe, inglés</dd>
+  </dl>
+</section>
+
+<section id="formacion" aria-labelledby="h-form">
+  <h2 id="h-form">Formación</h2>
+  <div class="edu">
+    <div><strong>Máster de Cloud (AWS)</strong><span>ITB, Barcelona. En curso.</span></div>
+    <div><strong>CFGS ASIX, especialización en ciberseguridad (ASIXc)</strong><span>ITB, Barcelona. Finalizado en 2026, nota media 8,5.</span></div>
+    <div><strong>CFGM Sistemas microinformáticos y redes</strong><span>ITB, Barcelona. 2022-2024, nota media 8,7.</span></div>
+  </div>
+</section>
+
+<section id="contacto" aria-labelledby="h-cont">
+  <h2 id="h-cont">Contacto</h2>
+  <div class="prose">
+    <p>Estoy buscando trabajo en sistemas, redes o cloud en Barcelona o en remoto. Escríbeme y te respondo.</p>
+    <p>
+      <a href="mailto:TU_EMAIL@ejemplo.com">TU_EMAIL@ejemplo.com</a><br>
+      <a href="https://www.linkedin.com/in/TU-PERFIL/">LinkedIn</a><br>
+      <a href="https://github.com/hamzatayibi">GitHub</a>
+    </p>
+  </div>
+</section>
+</main>
+
+<footer>Hamza Tayibi Soudani · Barcelona</footer>
+</div>
+</body>
+</html>
